@@ -10,7 +10,14 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, WASTE_TYPES
+from .const import (
+    DOMAIN,
+    WASTE_TYPES,
+    CONF_ENABLED_WASTE_TYPES,
+    CONF_CUSTOM_PAPER,
+    CUSTOM_PAPER_KEY,
+    CUSTOM_PAPER_LABEL,
+)
 from .coordinator import XimmioAfvalwijzerCoordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -24,10 +31,24 @@ async def async_setup_entry(
     """Zet sensoren op vanuit een config entry."""
     coordinator: XimmioAfvalwijzerCoordinator = hass.data[DOMAIN][entry.entry_id]
     await coordinator.async_config_entry_first_refresh()
-    entities = [
-        XimmioAfvalwijzerSensor(coordinator, waste_key, label)
-        for waste_key, label in WASTE_TYPES.items()
-    ]
+
+    enabled_waste_types: list[str] = entry.data.get(
+        CONF_ENABLED_WASTE_TYPES, list(WASTE_TYPES.keys())
+    )
+
+    entities: list[XimmioAfvalwijzerSensor] = []
+
+    # Sensoren voor Ximmio-types die de gebruiker heeft ingeschakeld
+    for waste_key, label in WASTE_TYPES.items():
+        if waste_key in enabled_waste_types:
+            entities.append(XimmioAfvalwijzerSensor(coordinator, waste_key, label))
+
+    # Custom papier sensor
+    if entry.data.get(CONF_CUSTOM_PAPER, False):
+        entities.append(
+            XimmioAfvalwijzerSensor(coordinator, CUSTOM_PAPER_KEY, CUSTOM_PAPER_LABEL)
+        )
+
     async_add_entities(entities)
 
 
@@ -45,7 +66,7 @@ class XimmioAfvalwijzerSensor(CoordinatorEntity, SensorEntity):
         self._waste_key = waste_key
         self._label = label
         self._attr_name = f"{label} ophaaldag"
-        self._attr_unique_id = f"{DOMAIN}_{waste_key}"
+        self._attr_unique_id = f"{DOMAIN}_{coordinator._postal_code}_{waste_key}"
         self._attr_icon = "mdi:trash-can"
 
     @property

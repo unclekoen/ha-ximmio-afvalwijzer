@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ximmio Afvalwijzer — Address",
+        "description": "Enter your postal code and house number.",
+        "data": {
+          "postal_code": "Postal code",
+          "house_number": "House number",
+          "suffix": "Suffix (optional)"
+        }
+      },
+      "waste_types": {
+        "title": "Ximmio Afvalwijzer — Waste types",
+        "description": "Choose which collections you want to track. Available via Ximmio for this address: {available}.",
+        "data": {
+          "use_non_recyclable": "Residual waste",
+          "use_organic": "Organic (GFT)",
+          "use_packages": "Packaging",
+          "use_paper": "Paper (via Ximmio)",
+          "use_christmas_tree": "Christmas tree",
+          "custom_paper": "Add paper as a custom pickup schedule"
+        }
+      },
+      "custom_paper": {
+        "title": "Ximmio Afvalwijzer — Custom paper pickup schedule",
+        "description": "Set the day of the week and how often per month paper is collected.",
+        "data": {
+          "custom_paper_weekday": "Day of the week",
+          "occurrence_1": "1st time in the month",
+          "occurrence_2": "2nd time in the month",
+          "occurrence_3": "3rd time in the month",
+          "occurrence_4": "4th time in the month"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the Ximmio API. Check your internet connection.",
+      "address_not_found": "Address not found. Check your postal code and house number.",
+      "no_types_selected": "Select at least one waste type.",
+      "no_occurrence_selected": "Select at least one week in the month."
+    },
+    "abort": {
+      "already_configured": "This address is already configured."
+    }
+  }
+}

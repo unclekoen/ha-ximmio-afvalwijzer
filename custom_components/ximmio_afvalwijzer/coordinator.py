@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import timedelta, datetime
+from datetime import timedelta, datetime, date
 
 import requests
 from homeassistant.core import HomeAssistant
@@ -15,6 +15,7 @@ from .const import (
     XIMMIO_COMPANY_CODE,
     UPDATE_INTERVAL,
     WASTE_TYPE_MAP,
+    CUSTOM_PAPER_KEY,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -22,8 +23,54 @@ _LOGGER = logging.getLogger(__name__)
 TIMEOUT = (5.0, 30.0)
 
 
+def _next_custom_paper_date(
+    weekday: int,
+    occurrences: list[int],
+    reference: date | None = None,
+) -> date | None:
+    """Bereken de eerstvolgende custom papier ophaaldag.
+
+    Args:
+        weekday:     Python weekday (0=maandag, 6=zondag)
+        occurrences: lijst van occurrence-nummers, bijv. [1, 3] = 1e én 3e dag van die week
+        reference:   startdatum voor de berekening (standaard: vandaag)
+
+    Returns:
+        De eerstvolgende datum die voldoet aan het schema, of None als niet bepaalbaar.
+    """
+    if reference is None:
+        reference = date.today()
+
+    def nth_weekday_of_month(year: int, month: int, weekday: int, n: int) -> date | None:
+        """Geef de n-de occurrence van een weekdag in een maand terug."""
+        # Eerste dag van de maand
+        first = date(year, month, 1)
+        # Verschil in dagen tot de gevraagde weekdag
+        delta = (weekday - first.weekday()) % 7
+        first_occurrence = first + timedelta(days=delta)
+        target = first_occurrence + timedelta(weeks=n - 1)
+        # Controleer of de datum nog in dezelfde maand valt
+        if target.month != month:
+            return None
+        return target
+
+    # Zoek maximaal 2 maanden vooruit
+    candidates: list[date] = []
+    for month_offset in range(3):
+        year = reference.year + ((reference.month - 1 + month_offset) // 12)
+        month = ((reference.month - 1 + month_offset) % 12) + 1
+        for occ in occurrences:
+            d = nth_weekday_of_month(year, month, weekday, occ)
+            if d and d >= reference:
+                candidates.append(d)
+
+    if not candidates:
+        return None
+    return min(candidates)
+
+
 class XimmioAfvalwijzerCoordinator(DataUpdateCoordinator):
-    """Haalt ophaaldata op via de ximmio API."""
+    """Haalt ophaaldata op via de Ximmio API en berekent custom papier data."""
 
     def __init__(
         self,
@@ -31,6 +78,10 @@ class XimmioAfvalwijzerCoordinator(DataUpdateCoordinator):
         postal_code: str,
         house_number: str,
         suffix: str,
+        enabled_waste_types: list[str],
+        custom_paper: bool,
+        custom_paper_weekday: int | None,
+        custom_paper_occurrences: list[int] | None,
     ) -> None:
         """Initialiseer de coordinator."""
         super().__init__(
@@ -42,12 +93,16 @@ class XimmioAfvalwijzerCoordinator(DataUpdateCoordinator):
         self._postal_code = postal_code.upper().replace(" ", "")
         self._house_number = house_number
         self._suffix = suffix.strip().upper()
+        self._enabled_waste_types = enabled_waste_types
+        self._custom_paper = custom_paper
+        self._custom_paper_weekday = custom_paper_weekday
+        self._custom_paper_occurrences = custom_paper_occurrences or []
         self._unique_id: str | None = None
         self._community: str | None = None
 
     def _fetch_address(self) -> None:
-        """Haal het unieke adres-ID op via de ximmio API."""
-        payload = {
+        """Haal het unieke adres-ID op via de Ximmio API."""
+        payload: dict[str, str] = {
             "postCode": self._postal_code,
             "houseNumber": self._house_number,
             "companyCode": XIMMIO_COMPANY_CODE,
@@ -111,6 +166,10 @@ class XimmioAfvalwijzerCoordinator(DataUpdateCoordinator):
                 _LOGGER.debug("Onbekend afvaltype: %s", raw_type)
                 continue
 
+            # Sla types over die de gebruiker heeft uitgeschakeld
+            if waste_key not in self._enabled_waste_types:
+                continue
+
             for raw_date in pickup_dates:
                 parsed = self._parse_date(raw_date)
                 if parsed:
@@ -151,5 +210,15 @@ class XimmioAfvalwijzerCoordinator(DataUpdateCoordinator):
             pickup_date = datetime.strptime(pickup["date"], "%Y-%m-%d").date()
             if pickup_date >= today and waste_type not in next_dates:
                 next_dates[waste_type] = pickup["date"]
+
+        # Custom papier berekening
+        if self._custom_paper and self._custom_paper_weekday is not None:
+            next_paper = _next_custom_paper_date(
+                self._custom_paper_weekday,
+                self._custom_paper_occurrences,
+                reference=today,
+            )
+            if next_paper:
+                next_dates[CUSTOM_PAPER_KEY] = next_paper.strftime("%Y-%m-%d")
 
         return next_dates

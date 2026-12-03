@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ximmio Afvalwijzer — Adres",
+        "description": "Vul je postcode en huisnummer in.",
+        "data": {
+          "postal_code": "Postcode",
+          "house_number": "Huisnummer",
+          "suffix": "Toevoeging (optioneel)"
+        }
+      },
+      "waste_types": {
+        "title": "Ximmio Afvalwijzer — Afvaltypes",
+        "description": "Kies welke ophalingen je wilt bijhouden. Beschikbaar via Ximmio voor dit adres: {available}.",
+        "data": {
+          "use_non_recyclable": "Restafval",
+          "use_organic": "GFT",
+          "use_packages": "Verpakkingen",
+          "use_paper": "Papier (via Ximmio)",
+          "use_christmas_tree": "Kerstboom",
+          "custom_paper": "Voeg papier toe als eigen ophaalschema"
+        }
+      },
+      "custom_paper": {
+        "title": "Ximmio Afvalwijzer — Eigen papier ophaalschema",
+        "description": "Stel in op welke dag en hoe vaak per maand het papier wordt opgehaald.",
+        "data": {
+          "custom_paper_weekday": "Dag van de week",
+          "occurrence_1": "1e keer in de maand",
+          "occurrence_2": "2e keer in de maand",
+          "occurrence_3": "3e keer in de maand",
+          "occurrence_4": "4e keer in de maand"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met de Ximmio API. Controleer je internetverbinding.",
+      "address_not_found": "Adres niet gevonden. Controleer postcode en huisnummer.",
+      "no_types_selected": "Selecteer minimaal één afvaltype.",
+      "no_occurrence_selected": "Selecteer minimaal één week in de maand."
+    },
+    "abort": {
+      "already_configured": "Dit adres is al geconfigureerd."
+    }
+  }
+}
