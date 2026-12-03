@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+
+  <!-- Witte achtergrond -->
+  <rect width="160" height="160" fill="white"/>
+
+  <!--
+    Prullenbak: origineel 100x120, schaal 1.1 → 110x132
+    Horizontaal: de X is half buiten de bak, X-straal = 35px
+    Totale breedte: 110 + 35 = 145px → links: (160-145)/2 = 7.5 ≈ 8px
+    Verticaal: hoogte 132 → top: (160-132)/2 = 14px
+
+    Na transform translate(8,14) scale(1.1):
+    - Deksel onderkant (canvas): 14 + 22*1.1 = 14 + 24.2 = 38px
+    - Bak onderkant (canvas):    14 + 107*1.1 = 14 + 117.7 = 132px
+    - Bak rechterrand (canvas):  8 + 85*1.1 = 8 + 93.5 = 101px
+    - Bak midden-y (canvas):     (38 + 132) / 2 = 85px
+
+    X: middelpunt (101, 85), past binnen y=38..132 → max straal 47px
+    X straal = 38px zodat hij iets kleiner is dan de bak
+    X loopt: x=63..139, y=47..123
+  -->
+
+  <g transform="translate(8, 14) scale(1.1)">
+    <!-- Greep -->
+    <rect x="35" y="4"  width="30" height="10" rx="3" fill="#e65100"/>
+    <!-- Deksel -->
+    <rect x="10" y="10" width="80" height="12" rx="4" fill="#e65100"/>
+    <!-- Bak -->
+    <rect x="15" y="22" width="70" height="85" rx="6" fill="#ff9800"/>
+    <!-- Strepen -->
+    <rect x="30" y="35" width="8"  height="55" rx="3" fill="#e65100"/>
+    <rect x="46" y="35" width="8"  height="55" rx="3" fill="#e65100"/>
+    <rect x="62" y="35" width="8"  height="55" rx="3" fill="#e65100"/>
+  </g>
+
+  <!-- X: middelpunt (101, 85), straal 38px, dik en afgerond -->
+  <line x1="68"  y1="52" x2="134" y2="118" stroke="#1f1f1f" stroke-width="20" stroke-linecap="round"/>
+  <line x1="134" y1="52" x2="68"  y2="118" stroke="#1f1f1f" stroke-width="20" stroke-linecap="round"/>
+
+</svg>
