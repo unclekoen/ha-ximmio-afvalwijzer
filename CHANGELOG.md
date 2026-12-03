@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.0b0
+
+### Toegevoegd
+- Branding-icoon toegevoegd (SVG en PNG) in `brand/` en `images/`
+- Config flow: afvaltypes worden nu dynamisch opgehaald uit de Ximmio API op basis van adres
+- Config flow: keuze welke afvaltypes actief zijn, inclusief optionele papier-sensor op maat
+- Ondersteuning voor huisletter en -toevoeging in adresopzoeking
+- Vertaalbestanden toegevoegd voor Nederlands en Engels (`translations/nl.json`, `translations/en.json`)
+- README: badges toegevoegd (HACS, Python, Open Source, release, downloads)
+
+### Gewijzigd
+- README: installatie-instructies bijgewerkt, sensordocumentatie uitgebreid met `days_until` en `friendly_date`
+
+---
+
 ## 2026.11.0b2
 
 ### Opgelost
