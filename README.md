@@ -1,5 +1,11 @@
 # ha-ximmio-afvalwijzer
 
+[![Marketplace](https://img.shields.io/badge/Marketplace-Home%20Assistant-41BDF5?logo=home-assistant&logoColor=white)](https://my.home-assistant.io/redirect/hacs_repository/?owner=unclekoen&repository=ha-ximmio-afvalwijzer&category=integration)
+[![Made with Python](https://img.shields.io/badge/Made%20with-Python-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red)](https://github.com/unclekoen/ha-ximmio-afvalwijzer)
+[![GitHub release](https://img.shields.io/github/v/release/unclekoen/ha-ximmio-afvalwijzer?label=release)](https://github.com/unclekoen/ha-ximmio-afvalwijzer/releases)
+[![Downloads](https://img.shields.io/github/downloads/unclekoen/ha-ximmio-afvalwijzer/total?label=downloads%40latest&color=brightgreen)](https://github.com/unclekoen/ha-ximmio-afvalwijzer/releases)
+
 Een custom Home Assistant integratie voor het ophalen van afvalkalendergegevens via de Ximmio API, aangevuld met een kant-en-klare dashboard card.
 
 Oorspronkelijk gemaakt voor persoonlijk gebruik als vereenvoudigd alternatief voor de uitgebreide [homeassistant-afvalwijzer](https://github.com/xirixiz/homeassistant-afvalwijzer) integratie. Omdat de Ximmio API door meerdere gemeenten in Nederland wordt gebruikt, werkt deze integratie voor al die gemeenten — zie de lijst hieronder.

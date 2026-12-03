@@ -1,4 +1,4 @@
-Icoon aanleveren
+done? - Icoon aanleveren
 Handleiding nalopen
 Checken waarom ik nu geen keuze krijg uit containers of custom papier ophalen
-van die mooie topic blokjes in de readme
+done? - van die mooie topic blokjes in de readme
