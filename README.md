@@ -1,4 +1,4 @@
-# ha-ximmio-afvalwijzer
+# Ximmio Afvalwijzer
 
 [![Marketplace](https://img.shields.io/badge/Marketplace-Home%20Assistant-41BDF5?logo=home-assistant&logoColor=white)](https://my.home-assistant.io/redirect/hacs_repository/?owner=unclekoen&repository=ha-ximmio-afvalwijzer&category=integration)
 [![Made with Python](https://img.shields.io/badge/Made%20with-Python-3776AB?logo=python&logoColor=white)](https://www.python.org)
@@ -52,7 +52,6 @@ De Ximmio API wordt gebruikt door de volgende afvalinzamelaars en gemeenten:
 
 1. Ga in Home Assistant naar **Instellingen → Marketplace**
 2. Zoek op **Ximmio Afvalwijzer** en installeer
-3. Herstart Home Assistant
 
 ---
 
@@ -69,7 +68,7 @@ De Ximmio API wordt gebruikt door de volgende afvalinzamelaars en gemeenten:
 
 ## Sensoren
 
-Na installatie worden automatisch deze sensoren aangemaakt:
+Na installatie worden automatisch sensoren aangemaakt voor de afvaltypes die je tijdens de configuratie hebt ingeschakeld:
 
 | Sensor | Omschrijving |
 |--------|-------------|
@@ -78,6 +77,9 @@ Na installatie worden automatisch deze sensoren aangemaakt:
 | `sensor.verpakkingen_ophaaldag` | Volgende verpakkingen datum |
 | `sensor.papier_ophaaldag` | Volgende papier datum |
 | `sensor.kerstboom_ophaaldag` | Volgende kerstboom datum |
+| `sensor.papier_custom_ophaaldag` | Volgende papier datum (custom schema) |
+
+Elke sensor heeft twee extra attributen: `days_until` (aantal dagen tot ophaling) en `friendly_date` (leesbare datum, bijv. `12 januari 2027`).
 
 ---
 
@@ -109,6 +111,4 @@ In sommige wijken wordt papier niet door de gemeente opgehaald, maar door een lo
 ## Technische details
 
 - API: `https://wasteapi.ximmio.com`
-- Company code voor Twente Milieu: `8d97bb56-5afd-4cbc-a651-b4f7314264b4`
-- Andere company codes zijn op te vragen via een POST naar `/api/FetchAdress` met de juiste company code in de payload
 - Postcode en huisnummer worden opgeslagen in de HA config entry — niet in de repository
