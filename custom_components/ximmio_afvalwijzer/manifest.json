@@ -1,7 +1,7 @@
 {
   "domain": "ximmio_afvalwijzer",
   "name": "Ximmio Afvalwijzer",
-  "version": "2026.12.0b0",
+  "version": "2026.12.1",
   "config_flow": true,
   "documentation": "https://github.com/unclekoen/ha-ximmio-afvalwijzer",
   "issue_tracker": "https://github.com/unclekoen/ha-ximmio-afvalwijzer/issues",

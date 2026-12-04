@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.1
+
+### Gewijzigd
+- Config flow: weekdag- en herhalingsopties gebruiken nu vertaalsleutels in plaats van hardgecodeerde labels (`translations/nl.json`, `translations/en.json`)
+
+---
+
 ## 2026.12.0b0
 
 ### Toegevoegd
