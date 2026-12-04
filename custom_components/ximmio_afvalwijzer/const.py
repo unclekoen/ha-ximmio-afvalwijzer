@@ -44,24 +44,13 @@ SELECTABLE_WASTE_TYPES = {
 CUSTOM_PAPER_KEY = "custom_paper"
 CUSTOM_PAPER_LABEL = "Papier (custom)"
 
-# Dag van de week labels (Python weekday: 0=maandag, 6=zondag)
-WEEKDAY_OPTIONS = {
-    0: "Maandag",
-    1: "Dinsdag",
-    2: "Woensdag",
-    3: "Donderdag",
-    4: "Vrijdag",
-    5: "Zaterdag",
-    6: "Zondag",
-}
+# Dag van de week sleutels (Python weekday: 0=maandag, 6=zondag)
+# Labels staan in translations/nl.json en en.json
+WEEKDAY_KEYS = ["0", "1", "2", "3", "4", "5", "6"]
 
-# Occurrence labels (1e t/m 4e keer in de maand)
-OCCURRENCE_OPTIONS = {
-    1: "1e",
-    2: "2e",
-    3: "3e",
-    4: "4e",
-}
+# Occurrence sleutels (1e t/m 4e keer in de maand)
+# Labels staan in translations/nl.json en en.json
+OCCURRENCE_KEYS = [1, 2, 3, 4]
 
 # Mapping van ximmio _pickupTypeText naar interne sleutels
 WASTE_TYPE_MAP = {

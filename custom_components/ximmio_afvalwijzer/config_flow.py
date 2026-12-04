@@ -22,8 +22,8 @@ from .const import (
     XIMMIO_API_URL,
     XIMMIO_COMPANY_CODE,
     SELECTABLE_WASTE_TYPES,
-    WEEKDAY_OPTIONS,
-    OCCURRENCE_OPTIONS,
+    WEEKDAY_KEYS,
+    OCCURRENCE_KEYS,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -194,7 +194,7 @@ class XimmioAfvalwijzerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             occurrences = [
-                occ for occ in OCCURRENCE_OPTIONS
+                occ for occ in OCCURRENCE_KEYS
                 if user_input.get(f"occurrence_{occ}", False)
             ]
             if not occurrences:
@@ -206,14 +206,21 @@ class XimmioAfvalwijzerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     custom_paper_occurrences=occurrences,
                 )
 
-        # Dag van de week selector
-        weekday_selector = vol.In({str(k): v for k, v in WEEKDAY_OPTIONS.items()})
+        # Dag van de week selector — labels komen uit translations
+        from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig, SelectSelectorMode
+        weekday_selector = SelectSelector(
+            SelectSelectorConfig(
+                options=WEEKDAY_KEYS,
+                mode=SelectSelectorMode.DROPDOWN,
+                translation_key="weekday",
+            )
+        )
 
         fields: dict[vol.Marker, Any] = {
             vol.Required(CONF_CUSTOM_PAPER_WEEKDAY, default="2"): weekday_selector,
         }
-        # Checkboxes voor 1e t/m 4e week
-        for occ, label in OCCURRENCE_OPTIONS.items():
+        # Checkboxes voor 1e t/m 4e week — labels komen uit translations
+        for occ in OCCURRENCE_KEYS:
             fields[vol.Optional(f"occurrence_{occ}", default=(occ == 1))] = cv.boolean
 
         schema = vol.Schema(fields)
