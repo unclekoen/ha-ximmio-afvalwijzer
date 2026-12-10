@@ -2,7 +2,7 @@
 
 [![Marketplace](https://img.shields.io/badge/Marketplace-Home%20Assistant-41BDF5?logo=home-assistant&logoColor=white)](https://my.home-assistant.io/redirect/hacs_repository/?owner=unclekoen&repository=ha-ximmio-afvalwijzer&category=integration)
 [![Made with Python](https://img.shields.io/badge/Made%20with-Python-3776AB?logo=python&logoColor=white)](https://www.python.org)
-[![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red)](https://github.com/unclekoen/ha-ximmio-afvalwijzer)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![GitHub release](https://img.shields.io/github/v/release/unclekoen/ha-ximmio-afvalwijzer?label=release)](https://github.com/unclekoen/ha-ximmio-afvalwijzer/releases)
 [![Downloads](https://img.shields.io/github/downloads/unclekoen/ha-ximmio-afvalwijzer/total?label=downloads%40latest&color=brightgreen)](https://github.com/unclekoen/ha-ximmio-afvalwijzer/releases)
 
